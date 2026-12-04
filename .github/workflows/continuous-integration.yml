@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.matrix-glpi11.outputs.matrix) }}
-    uses: "glpi-project/plugin-ci-workflows/.github/workflows/continuous-integration.yml@8f514e933b87372ee57c57f2ed484956c7f5cb8e" # v1.30.4
+    uses: "glpi-project/plugin-ci-workflows/.github/workflows/continuous-integration.yml@c07bf4309e6a6da5978a3213b47597b51210e5d3" # v1.32.0
     with:
       plugin-key: "logbymail"
       glpi-version: "${{ matrix.glpi-version }}"
@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.matrix-glpi12.outputs.matrix) }}
-    uses: "glpi-project/plugin-ci-workflows/.github/workflows/continuous-integration.yml@8f514e933b87372ee57c57f2ed484956c7f5cb8e" # v1.30.4
+    uses: "glpi-project/plugin-ci-workflows/.github/workflows/continuous-integration.yml@c07bf4309e6a6da5978a3213b47597b51210e5d3" # v1.32.0
     with:
       plugin-key: "logbymail"
       glpi-version: "${{ matrix.glpi-version }}"
