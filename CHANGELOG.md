@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Plugin logo (`logo.png`), shown in **Setup > Plugins** and referenced by the `<logo>` entry of the XML manifest for the GLPI plugins catalog.
+
 ### Changed
 - The plugin declares itself compatible with the GLPI Content Security Policy (`csp_compliant`). Without it, upcoming GLPI versions (11.0.15, 12.0.4) disable their CSP for the whole instance as soon as the plugin is active.
 

@@ -171,6 +171,7 @@ The log file `logbymail.log` is kept (delete it by hand if needed). The brute-fo
 ```
 setup.php                       Declaration, prerequisites, hooks
 hook.php                        Install / uninstall
+logo.png                        Logo shown in Setup > Plugins and in the GLPI plugins catalog (SVG source: docs/logo.svg)
 src/LoginRequestHandler.php     Login form interception
 src/EmailLoginResolver.php      Email -> login resolution rules
 src/PluginConfig.php            Settings (glpi_configs table)
