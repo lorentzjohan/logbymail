@@ -109,6 +109,9 @@ function plugin_version_logbymail(): array
         'author'         => 'LORENTZ Johan',
         'license'        => 'MIT',
         'homepage'       => 'https://github.com/lorentzjohan/logbymail',
+        // No inline script and no script tag in the templates: the GLPI Content Security
+        // Policy can stay enabled with this plugin.
+        'csp_compliant'  => true,
         'requirements'   => [
             'glpi' => [
                 'min' => PLUGIN_LOGBYMAIL_MIN_GLPI_VERSION,

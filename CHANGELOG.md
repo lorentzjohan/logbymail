@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- The plugin declares itself compatible with the GLPI Content Security Policy (`csp_compliant`). Without it, upcoming GLPI versions (11.0.15, 12.0.4) disable their CSP for the whole instance as soon as the plugin is active.
+
 ## [1.2.1] - 2026-10-30
 
 ### Changed
