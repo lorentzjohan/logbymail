@@ -31,3 +31,4 @@
 /rector.php               export-ignore
 /Makefile                 export-ignore
 /.sonarcloud.properties   export-ignore
+/.vscode                  export-ignore

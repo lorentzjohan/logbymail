@@ -5,5 +5,17 @@ vendor/
 composer.lock
 *.min.*
 var
-/.vscode/
+/.vscode/*
+!/.vscode/tasks.json
+!/.vscode/extensions.json
+!/.vscode/settings.json
+!/.vscode/glpi-dev.py
+!/.vscode/glpi-dev-windows.ps1
+!/.vscode/ci-checks.sh
 /.idea/
+
+# Temporary gettext compilation output
+/locales/.msgfmt-*/
+
+!/.vscode/po_compiler.py
+/.vscode/__pycache__/

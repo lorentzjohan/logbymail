@@ -1,0 +1,461 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile PO to MO",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "locales",
+                "compile"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "locales",
+                    "compile"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "label": "$(globe) PO → MO",
+                    "detail": "Compile all locales/*.po using GNU gettext or the built-in compiler; no source files modified."
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Compile all locales/*.po using GNU gettext or the built-in compiler; no source files modified.",
+            "runOptions": {
+                "instanceLimit": 1
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Validate PO",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "locales",
+                "check"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "locales",
+                    "check"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "hide": true
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Check syntax, and plural structure (full format checks with GNU gettext) without changing MO files.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "Verify MO",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "locales",
+                "verify"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "locales",
+                    "verify"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "hide": true
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Check that existing MO files contain the same translations as newly compiled catalogs.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "Checks (local CI)",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "ci",
+                "${input:matrix}",
+                "--mode",
+                "${input:ciMode}"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "ci",
+                    "${input:matrix}",
+                    "--mode",
+                    "${input:ciMode}"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "label": "$(checklist) Checks",
+                    "detail": "Run GLPI checks in disposable official CI containers, including PHPUnit in full mode."
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Run GLPI checks in disposable official CI containers, including PHPUnit in full mode.",
+            "runOptions": {
+                "instanceLimit": 1
+            },
+            "group": "test"
+        },
+        {
+            "label": "Quick checks (PHP / JS / PO)",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "quick"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "quick"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "label": "$(zap) Quick",
+                    "detail": "Fast syntax and gettext checks without Docker (requires PHP and Node.js; GNU gettext optional)."
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Fast syntax and gettext checks without Docker (requires PHP and Node.js; GNU gettext optional).",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "Check one tool",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "ci",
+                "${input:matrix}",
+                "--check",
+                "${input:checkTool}"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "ci",
+                    "${input:matrix}",
+                    "--check",
+                    "${input:checkTool}"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "hide": true
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Run a specific static check against the selected GLPI/PHP version.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "PHPUnit only",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "ci",
+                "${input:matrix}",
+                "--mode",
+                "full",
+                "--check",
+                "phpunit"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "ci",
+                    "${input:matrix}",
+                    "--mode",
+                    "full",
+                    "--check",
+                    "phpunit"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "hide": true
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Run PHPUnit against a fresh disposable GLPI test database.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "Run GitHub CI",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "github",
+                "${input:githubBranch}"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "github",
+                    "${input:githubBranch}"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "label": "$(github-action) GitHub CI",
+                    "detail": "Dispatch the existing GitHub Actions workflow on a published branch; no push."
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Dispatch the existing GitHub Actions workflow on a published branch; no push.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "Watch GitHub CI",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "github-watch"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "github-watch"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "hide": true
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Select and follow a GitHub Actions run; nonzero exit if it fails.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        },
+        {
+            "label": "Release",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.vscode/glpi-dev.py",
+                "release"
+            ],
+            "windows": {
+                "command": "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}/.vscode/glpi-dev-windows.ps1",
+                    "release"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "label": "$(package) Release",
+                    "detail": "Compile translations and create a clean installable ZIP in dist/."
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "detail": "Compile translations and create a clean installable ZIP in dist/.",
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "matrix",
+            "type": "pickString",
+            "description": "GLPI / PHP (all = full four-entry CI matrix)",
+            "options": [
+                "11.0.x/8.2",
+                "11.0.x/8.5",
+                "12.0.x/8.3",
+                "12.0.x/8.5",
+                "all"
+            ],
+            "default": "11.0.x/8.2"
+        },
+        {
+            "id": "ciMode",
+            "type": "pickString",
+            "description": "static = analysis only; full = analysis + PHPUnit on an isolated database",
+            "options": [
+                "static",
+                "full"
+            ],
+            "default": "full"
+        },
+        {
+            "id": "checkTool",
+            "type": "pickString",
+            "description": "Static check to run",
+            "options": [
+                "lint",
+                "style",
+                "phpstan",
+                "psalm",
+                "rector",
+                "licence",
+                "twig"
+            ],
+            "default": "phpstan"
+        },
+        {
+            "id": "githubBranch",
+            "type": "promptString",
+            "description": "Published GitHub branch to check (does not include local changes)",
+            "default": "main"
+        }
+    ]
+}

@@ -16,7 +16,7 @@
 
 Lets users sign in to GLPI with their **email address** as well as with their **login**.
 
-- Version: 1.2.1
+- Version: 1.2.2
 - Author: [lorentzjohan (LORENTZ Johan)](https://github.com/lorentzjohan)
 - License: MIT
 - Compatibility: GLPI 11.x and 12.x (tested on 11.0.12 and 12.0.1), PHP 8.2 to 8.5 (8.3 minimum with GLPI 12)

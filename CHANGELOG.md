@@ -1,14 +1,15 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.2]
 
 ### Added
+- VS Code development tasks: compile and validate gettext catalogs, run local GLPI CI checks in disposable Docker containers, and dispatch the existing GitHub Actions workflow.
 - Plugin logo (`logo.png`), shown in **Setup > Plugins** and referenced by the `<logo>` entry of the XML manifest for the GLPI plugins catalog.
 
 ### Changed
 - The plugin declares itself compatible with the GLPI Content Security Policy (`csp_compliant`). Without it, upcoming GLPI versions (11.0.15, 12.0.4) disable their CSP for the whole instance as soon as the plugin is active.
 
-## [1.2.1] - 2026-10-30
+## [1.2.2] - 2026-10-30
 
 ### Changed
 - Continuous integration: the GLPI reusable workflows are pinned to a full commit SHA (supply chain security), and Dependabot proposes their updates.

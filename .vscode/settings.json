@@ -1,0 +1,15 @@
+{
+    "files.eol": "\n",
+    "search.exclude": {
+        "**/vendor": true,
+        "**/node_modules": true,
+        "**/var": true,
+        "**/dist": true
+    },
+    "files.watcherExclude": {
+        "**/vendor/**": true,
+        "**/node_modules/**": true,
+        "**/var/**": true,
+        "**/dist/**": true
+    }
+}
